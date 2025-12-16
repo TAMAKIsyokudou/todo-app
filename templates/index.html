@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head><title>ToDo List</title></head>
+<body>
+    <h1>課題用 ToDoリスト</h1>
+    
+    <form action="/add" method="POST">
+        <input type="text" name="content" placeholder="やることを入力" required>
+        <input type="submit" value="追加">
+    </form>
+
+    <ul>
+        {% for todo in todos %}
+        <li>
+            {{ todo[1] }} 
+            <form action="/delete/{{ todo[0] }}" method="POST" style="display:inline;">
+                <button type="submit">完了・削除</button>
+            </form>
+        </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
